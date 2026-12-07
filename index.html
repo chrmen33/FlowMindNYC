@@ -431,7 +431,7 @@ footer { background: var(--gray); padding: 2.5rem; border-top: 1px solid var(--g
     <div>
       <div class="section-label">Live demo</div>
       <h2 class="section-title fi">This is what your customers would experience</h2>
-      <p class="section-sub fi">This is a sample chatbot trained on "Bella's Bakery" in Brooklyn. Every answer comes from real business info — hours, menu, delivery, cakes. <strong style="color:var(--accent)">Yours would be trained on your business.</strong> Try it — this is exactly what I'd build for you.</p>
+      <p class="section-sub fi">This sample front desk is set up for a made-up plumbing company. It answers after-hours questions, flags emergencies, and takes booking requests — the calls a busy contractor misses. <strong style="color:var(--accent)">Yours would be trained on your real hours, services and prices.</strong> Try it.</p>
       <div class="demo-steps">
         <div class="demo-step fi">
           <div class="step-dot">1</div>
@@ -451,20 +451,20 @@ footer { background: var(--gray); padding: 2.5rem; border-top: 1px solid var(--g
       <div class="chat-widget">
         <div class="chat-topbar">
           <div class="chat-dots"><div class="chat-dot r"></div><div class="chat-dot y"></div><div class="chat-dot g"></div></div>
-          <div class="chat-brand">Bella's Bakery · Sample Bot by FlowMind</div>
+          <div class="chat-brand">Demo Plumbing Co. · Sample Bot by FlowMind</div>
         </div>
         <div class="chat-messages" id="chatMessages">
-          <div class="msg bot"><div class="msg-bubble">👋 Hi! This is a <strong>sample chatbot</strong> — built for Bella's Bakery as a demo. Yours would be trained on YOUR business info. Try asking about hours, cakes, delivery, or the menu!</div><div class="msg-time">Just now</div></div>
+          <div class="msg bot"><div class="msg-bubble">👋 Hi! You've reached <strong>Demo Plumbing Co.</strong> — a made-up company for this sample. Ask about an emergency, prices, hours, or book a visit!</div><div class="msg-time">Just now</div></div>
           <div class="typing" id="typingInd"><div class="msg-bubble"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div></div>
         </div>
         <div class="quick-prompts">
+          <button class="qp-btn" onclick="quickAsk('My pipe burst!')">Emergency?</button>
+          <button class="qp-btn" onclick="quickAsk('How much is a service call?')">Prices?</button>
           <button class="qp-btn" onclick="quickAsk('What are your hours?')">Hours?</button>
-          <button class="qp-btn" onclick="quickAsk('Do you make custom cakes?')">Custom cakes?</button>
-          <button class="qp-btn" onclick="quickAsk('Do you deliver?')">Delivery?</button>
-          <button class="qp-btn" onclick="quickAsk('What pastries do you have?')">Menu?</button>
+          <button class="qp-btn" onclick="quickAsk('Can I book a visit?')">Book a visit</button>
         </div>
         <div class="chat-bottom">
-          <input class="chat-input" id="chatInput" type="text" placeholder="Ask Bella's Bakery anything..." onkeydown="if(event.key==='Enter')sendChat()">
+          <input class="chat-input" id="chatInput" type="text" placeholder="Ask Demo Plumbing anything..." onkeydown="if(event.key==='Enter')sendChat()">
           <button class="chat-send" onclick="sendChat()">Send</button>
         </div>
         <div class="chat-notice">⚡ Sample bot — FlowMind NYC builds this for YOUR business, trained on your info</div>
@@ -654,7 +654,7 @@ footer { background: var(--gray); padding: 2.5rem; border-top: 1px solid var(--g
           <div class="form-group"><label>Last name</label><input class="form-input" id="lname" type="text" placeholder="Rodriguez"></div>
         </div>
         <div class="form-group"><label>Email address</label><input class="form-input" id="femail" type="email" placeholder="maria@yourbusiness.com"></div>
-        <div class="form-group"><label>Business name</label><input class="form-input" id="fbiz" type="text" placeholder="Bella's Bakery"></div>
+        <div class="form-group"><label>Business name</label><input class="form-input" id="fbiz" type="text" placeholder="Your business name"></div>
         <div class="form-group">
           <label>Business type</label>
           <select class="form-select" id="fbiztype">
@@ -731,48 +731,48 @@ footer { background: var(--gray); padding: 2.5rem; border-top: 1px solid var(--g
 <div class="toast" id="toast"></div>
 
 <script>
-const SYSTEM = `You are a friendly AI assistant for Bella's Bakery, a beloved artisan bakery in Brooklyn, New York. Keep all responses to 2-3 sentences. Be warm, helpful, and conversational. Business facts:
-- Hours: Mon-Sat 7am-6pm, Sunday 8am-3pm. Closed major holidays.
-- Specialties: sourdough bread, croissants, custom cakes, seasonal pastries, gluten-free options available
-- Custom cakes: need 5 days notice minimum, start at $65, up to $400 for elaborate designs. Flavors include vanilla, chocolate, red velvet, lemon, funfetti.
-- Location: 142 Oak Street, Brooklyn (near the G train). Free parking on Oak and Maple.
-- Phone: (555) 842-1100
-- Delivery: Thursday-Saturday via DoorDash, $3.99 fee, free over $35
-- Loyalty program: Buy 9 pastries, get the 10th free with loyalty card
-- Online ordering available at bellasbakery.com
-Only answer bakery questions. For anything else, politely say you can only help with bakery info.`;
-
-let chatHistory = [];
-
-// Smart local fallback for Bella's Bakery demo
-const BAKERY_LOCAL = {
-  hours: ["hour","open","close","when","schedule","time"],
-  cakes: ["cake","custom","order","design","flavor","wedding","birthday","price","cost","$"],
-  delivery: ["deliver","doordash","ship","bring","online","order"],
-  menu: ["menu","pastry","bread","croissant","sourdough","gluten","vegan","food","eat","item","sell","have"],
-  location: ["where","location","address","park","train","subway","street","find","directions"],
-  phone: ["phone","call","contact","number","reach"],
-  loyalty: ["loyalty","reward","card","points","free","discount"],
+// Demo front desk for a fictional plumbing company. Runs entirely in the browser: no API key, no data sent anywhere.
+const DEMO_PHONE = "(914) 555-0142"; // 555-01xx numbers are reserved for fiction
+const DEMO_TOPICS = [
+  ["gas", ["gas smell","smell gas","smells like gas","gas leak"]],
+  ["emergency", ["burst","flood","flooding","leak","leaking","no heat","no hot water","sewer","backup","backed up","overflow","emergency","urgent","water everywhere"]],
+  ["book", ["book","appointment","schedule","come out","come by","visit","estimate","quote","available","send someone","technician"]],
+  ["price", ["price","cost","how much","charge","fee","rate","expensive","$"]],
+  ["hours", ["hour","open","close","weekend","saturday","sunday","night","today","tomorrow"]],
+  ["area", ["area","serve","westchester","bronx","yonkers","white plains","where","location","near","town"]],
+  ["heater", ["water heater","tankless","hot water","boiler","heating","radiator","furnace"]],
+  ["drain", ["clog","drain","toilet","sink","slow","snake","sump","pipe","faucet","shower"]],
+  ["phone", ["phone","call","number","talk to","human","person"]],
+  ["thanks", ["thank","thx","great","awesome","perfect"]],
+];
+const DEMO_ANSWERS = {
+  gas: "⚠️ If you smell gas, leave the building now, don't flip any switches, and call 911 and your gas utility from outside. Once you're safe, we can send a plumber to repair the line.",
+  emergency: "That sounds urgent — we answer emergencies 24/7. 🚨 First, shut off the main water valve if you can (usually near the water meter). Want a technician sent now? Reply with your name, address and phone number.",
+  book: "Happy to set that up! 📅 Reply with your name, phone number, and the best day and time, and we'll confirm your visit by text.",
+  price: "Our service call is $89, and it's waived if you go ahead with the repair. We always give you the price before any work starts. Want to book a visit?",
+  hours: "Office hours are Mon–Fri 7am–7pm and Sat 8am–4pm. Emergencies are answered 24/7, including nights and weekends. 🕒",
+  area: "We serve Westchester County and the Bronx. 📍 Tell me your town and I'll check the next opening.",
+  heater: "Yes, we repair and install water heaters (tank and tankless) and boilers. 🔥 No hot water or no heat counts as urgent — want us to send someone?",
+  drain: "We handle clogs, leaks, toilets, sinks, sump pumps and pipe repairs. 🔧 Want to book a visit? Reply with your name and phone number.",
+  phone: "You can call us at " + DEMO_PHONE + ", or just keep chatting here and I'll pass your details to the team. 📞",
+  thanks: "You're welcome! Anything else I can help with? 😊",
 };
-const BAKERY_ANSWERS = {
-  hours: "We're open Monday–Saturday 7am–6pm and Sunday 8am–3pm. Closed on major holidays. Hope to see you soon! 🥐",
-  cakes: "Yes! We love making custom cakes 🎂 They start at $65 and go up to $400 for elaborate designs. We need at least 5 days notice. Flavors include vanilla, chocolate, red velvet, lemon, and funfetti. Want to place an order?",
-  delivery: "We deliver Thursday–Saturday via DoorDash! Delivery fee is $3.99, and it's free on orders over $35. You can also order online at bellasbakery.com 📦",
-  menu: "Our specialties include sourdough bread, buttery croissants, custom cakes, and seasonal pastries. We also have gluten-free options available. Come in and try something! 😋",
-  location: "We're at 142 Oak Street in Brooklyn, near the G train. There's free parking on Oak and Maple Streets. Easy to find! 📍",
-  phone: "You can reach us at (555) 842-1100 during business hours, or just ask me anything here! 📞",
-  loyalty: "Yes! Buy 9 pastries and get the 10th one free with our loyalty card. Ask any team member to get yours! 🎉",
-};
+let demoAwaitingDetails = false;
 
-function localBakeryReply(msg) {
+function demoReply(msg) {
   const lower = msg.toLowerCase();
-  for (const [key, keywords] of Object.entries(BAKERY_LOCAL)) {
-    if (keywords.some(k => lower.includes(k))) return BAKERY_ANSWERS[key];
+  if (demoAwaitingDetails && /\d{3}/.test(lower)) {
+    demoAwaitingDetails = false;
+    return "Got it — thanks! ✅ In a real setup, your details go straight to the owner's phone and calendar, and you'd get a confirmation text within minutes. (This is a demo, so nothing was sent.)";
   }
-  return "Great question! For anything I'm not sure about, feel free to call us at (555) 842-1100 or stop by at 142 Oak Street, Brooklyn. We'd love to see you! 🍞";
+  for (const [key, words] of DEMO_TOPICS) {
+    if (words.some(w => lower.includes(w))) {
+      if (key === "emergency" || key === "book" || key === "drain") demoAwaitingDetails = true;
+      return DEMO_ANSWERS[key];
+    }
+  }
+  return "Good question! I can help with emergencies, prices, hours, service areas and booking a visit. For anything else, call " + DEMO_PHONE + ".";
 }
-
-const isLocal = true; // Demo bot always uses smart local replies — no API key needed
 
 async function sendChat() {
   const input = document.getElementById('chatInput');
@@ -780,36 +780,11 @@ async function sendChat() {
   if (!text) return;
   input.value = '';
   addMsg(text, 'user');
-  chatHistory.push({ role: 'user', content: text });
   document.getElementById('typingInd').style.display = 'flex';
   scrollChat();
-
-  // LOCAL FILE mode — use smart fallback so demo works without deploying
-  if (isLocal) {
-    await new Promise(r => setTimeout(r, 700 + Math.random() * 500));
-    const reply = localBakeryReply(text);
-    chatHistory.push({ role: 'assistant', content: reply });
-    document.getElementById('typingInd').style.display = 'none';
-    addMsg(reply, 'bot');
-    return;
-  }
-
-  // DEPLOYED mode — use real Anthropic API
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, system: SYSTEM, messages: chatHistory })
-    });
-    const data = await res.json();
-    const reply = data.content?.[0]?.text || "Sorry, I couldn't respond right now. Please try again!";
-    chatHistory.push({ role: 'assistant', content: reply });
-    document.getElementById('typingInd').style.display = 'none';
-    addMsg(reply, 'bot');
-  } catch(e) {
-    document.getElementById('typingInd').style.display = 'none';
-    addMsg("Sorry, something went wrong. Please try again in a moment!", 'bot');
-  }
+  await new Promise(r => setTimeout(r, 700 + Math.random() * 500));
+  document.getElementById('typingInd').style.display = 'none';
+  addMsg(demoReply(text), 'bot');
 }
 
 function quickAsk(q) {
@@ -822,7 +797,13 @@ function addMsg(text, type) {
   const typing = document.getElementById('typingInd');
   const div = document.createElement('div');
   div.className = 'msg ' + type;
-  div.innerHTML = `<div class="msg-bubble">${text}</div><div class="msg-time">Just now</div>`;
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.textContent = text;
+  const time = document.createElement('div');
+  time.className = 'msg-time';
+  time.textContent = 'Just now';
+  div.append(bubble, time);
   msgs.insertBefore(div, typing);
   scrollChat();
 }
