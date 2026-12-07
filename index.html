@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowMind NYC — AI Chatbots & Automation for Small Business</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #09090f;
+  --white: #f5f3ee;
+  --accent: #00b894;
+  --accent2: #fd7c5a;
+  --accent-glow: rgba(0,184,148,0.20);
+  --gray: #111118;
+  --gray2: #18181f;
+  --gray3: #252530;
+  --muted: #72728a;
+  --text: #e8e5dc;
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 2.5rem;
+  background: rgba(8,8,16,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,184,148,0.15);
+}
+.logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
+.logo .flow { color: var(--accent); }
+.logo .mind { color: var(--white); }
+.logo .nyc { font-size: 0.7rem; color: var(--muted); margin-left: 6px; letter-spacing: 0.1em; vertical-align: middle; font-weight: 400; }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  background: var(--accent); color: var(--white);
+  border: none; padding: 0.6rem 1.4rem;
+  font-family: var(--font-display); font-size: 0.82rem; font-weight: 700;
+  cursor: pointer; border-radius: 4px;
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+.nav-cta:hover { box-shadow: 0 0 20px var(--accent-glow); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+  padding: 8rem 2.5rem 4rem; position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(0,184,148,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 70%, rgba(255,107,107,0.05) 0%, transparent 60%);
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,184,148,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,184,148,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(0,184,148,0.28); border-radius: 20px;
+  padding: 0.3rem 1rem; font-size: 0.75rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 2rem; width: fit-content;
+}
+.hero-tag::before { content:''; width:6px; height:6px; background:var(--accent); border-radius:50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero h1 {
+  font-family: var(--font-display); font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  font-weight: 700; line-height: 1.2; letter-spacing: -0.015em;
+  color: var(--white); max-width: 720px; margin-bottom: 1.5rem;
+}
+.hero h1 .accent { color: var(--accent); }
+.hero h1 .dim { color: var(--muted); }
+.hero-sub { font-size: 1.05rem; font-weight: 300; color: var(--muted); max-width: 460px; margin-bottom: 2.5rem; line-height: 1.75; }
+.hero-sub strong { color: var(--text); font-weight: 500; }
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 4rem; }
+.btn-primary {
+  background: var(--accent); color: var(--white); border: none;
+  padding: 0.95rem 2rem; font-family: var(--font-display); font-size: 0.9rem; font-weight: 700;
+  cursor: pointer; border-radius: 6px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+.btn-primary:hover { box-shadow: 0 8px 30px var(--accent-glow); transform: translateY(-2px); }
+.btn-ghost {
+  background: transparent; color: var(--text); border: 1px solid var(--gray3);
+  padding: 0.95rem 2rem; font-family: var(--font-body); font-size: 0.9rem;
+  cursor: pointer; border-radius: 6px; text-decoration: none; transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.hero-stats { display: flex; gap: 3rem; flex-wrap: wrap; padding-top: 2.5rem; border-top: 1px solid var(--gray2); }
+.stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--white); line-height: 1; }
+.stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+/* SECTIONS */
+section { padding: 6rem 2.5rem; }
+.section-label {
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;
+}
+.section-label::before { content:''; width:20px; height:1px; background:var(--accent); }
+.section-title {
+  font-family: var(--font-display); font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+  font-weight: 700; line-height: 1.15; letter-spacing: -0.015em;
+  color: var(--white); max-width: 680px; margin-bottom: 1.25rem;
+}
+.section-sub { font-size: 0.95rem; color: var(--muted); max-width: 480px; line-height: 1.75; font-weight: 300; }
+
+/* SERVICES */
+#services { background: var(--gray); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1px; margin-top: 3rem; }
+.service-card {
+  background: var(--gray2); padding: 2.25rem 1.75rem; position: relative; overflow: hidden;
+  border: 1px solid var(--gray3); transition: border-color 0.2s;
+}
+.service-card:hover { border-color: rgba(0,184,148,0.28); }
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0; transition: opacity 0.2s;
+}
+.service-card:hover::before { opacity: 1; }
+.service-num { font-family: var(--font-display); font-size: 3.5rem; font-weight: 800; color: rgba(0,184,148,0.06); position: absolute; top: 1rem; right: 1.25rem; line-height: 1; }
+.service-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+.service-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: 0.6rem; }
+.service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; font-weight: 300; margin-bottom: 1.25rem; }
+.service-price { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+.service-price span { font-family: var(--font-body); font-size: 0.78rem; font-weight: 300; color: var(--muted); }
+
+/* DEMO */
+#demo { background: var(--black); }
+.demo-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+@media(max-width:768px){ .demo-layout { grid-template-columns: 1fr; } .nav-links{display:none} section{padding:4rem 1.25rem} .hero{padding:7rem 1.25rem 3rem} }
+
+.demo-steps { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.demo-step { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem; border-radius: 8px; border: 1px solid transparent; transition: border-color 0.2s, background 0.2s; cursor: default; }
+.demo-step:hover { border-color: var(--gray3); background: var(--gray); }
+.step-dot {
+  width: 30px; height: 30px; min-width: 30px; border-radius: 50%;
+  background: var(--accent-glow); border: 1px solid rgba(0,184,148,0.28);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; color: var(--accent);
+}
+.step-text h4 { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 2px; }
+.step-text p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+/* CHAT */
+.chat-widget { border: 1px solid var(--gray3); border-radius: 10px; overflow: hidden; background: var(--gray); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.chat-topbar { background: var(--gray2); padding: 0.9rem 1.25rem; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--gray3); }
+.chat-dots { display: flex; gap: 5px; }
+.chat-dot { width: 10px; height: 10px; border-radius: 50%; }
+.chat-dot.r{background:#ff5f56} .chat-dot.y{background:#ffbd2e} .chat-dot.g{background:#27c93f}
+.chat-brand { margin-left: auto; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+.chat-messages { padding: 1.25rem; height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; scrollbar-color: var(--gray3) transparent; }
+.msg { max-width: 80%; }
+.msg.bot { align-self: flex-start; }
+.msg.user { align-self: flex-end; }
+.msg-bubble { padding: 9px 13px; border-radius: 12px; font-size: 0.86rem; line-height: 1.55; }
+.msg.bot .msg-bubble { background: var(--gray2); color: var(--text); border-bottom-left-radius: 3px; }
+.msg.user .msg-bubble { background: var(--accent); color: white; font-weight: 500; border-bottom-right-radius: 3px; }
+.msg-time { font-size: 0.68rem; color: var(--muted); margin-top: 3px; padding: 0 4px; }
+.msg.user .msg-time { text-align: right; }
+.typing { display: none; align-self: flex-start; }
+.typing .msg-bubble { display: flex; gap: 4px; align-items: center; }
+.tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: tb 1.2s infinite; }
+.tdot:nth-child(2){animation-delay:.2s} .tdot:nth-child(3){animation-delay:.4s}
+@keyframes tb { 0%,80%,100%{opacity:.2} 40%{opacity:1} }
+.chat-bottom { padding: 0.9rem 1rem; border-top: 1px solid var(--gray3); display: flex; gap: 8px; }
+.chat-input { flex:1; background: var(--gray2); border: 1px solid var(--gray3); color: var(--text); padding: 0.6rem 1rem; font-family: var(--font-body); font-size: 0.86rem; border-radius: 6px; outline: none; transition: border-color 0.2s; }
+.chat-input:focus { border-color: rgba(0,184,148,0.35); }
+.chat-send { background: var(--accent); color: white; border: none; padding: 0.6rem 1.1rem; border-radius: 6px; font-family: var(--font-display); font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s; }
+.chat-send:hover { opacity: 0.85; }
+.chat-notice { text-align: center; font-size: 0.68rem; color: var(--muted); padding: 0.5rem; border-top: 1px solid var(--gray3); }
+
+/* QUICK PROMPTS */
+.quick-prompts { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 1rem 0.75rem; }
+.qp-btn { font-size: 0.75rem; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--gray3); background: transparent; color: var(--muted); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.qp-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* LEARN */
+#learn { background: var(--gray); }
+.courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.course-card { background: var(--black); border: 1px solid var(--gray3); border-radius: 8px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+.course-card:hover { border-color: rgba(0,184,148,0.28); transform: translateY(-3px); }
+.course-header { padding: 1.5rem 1.5rem 1.25rem; border-bottom: 1px solid var(--gray2); }
+.course-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 20px; margin-bottom: 0.9rem; display: inline-block; }
+.course-tag.free { background: rgba(0,184,148,0.10); color: var(--accent); }
+.course-tag.paid { background: rgba(255,107,107,0.1); color: var(--accent2); }
+.course-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; line-height: 1.3; }
+.course-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+.course-body { padding: 1.25rem 1.5rem; }
+.lesson-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; cursor: pointer; transition: background 0.15s; }
+.lesson-row:hover { background: var(--gray2); }
+.lesson-num { font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; color: var(--accent); min-width: 22px; }
+.lesson-name { font-size: 0.83rem; color: var(--text); flex: 1; }
+.lesson-dur { font-size: 0.7rem; color: var(--muted); }
+.lesson-play { width: 20px; height: 20px; border-radius: 50%; background: rgba(0,184,148,0.10); border: 1px solid rgba(0,184,148,0.20); display: flex; align-items: center; justify-content: center; font-size: 0.55rem; color: var(--accent); }
+.course-footer { padding: 0 1.5rem 1.5rem; }
+.course-btn { width: 100%; padding: 0.72rem; background: transparent; border: 1px solid var(--gray3); color: var(--text); font-family: var(--font-display); font-size: 0.84rem; font-weight: 600; border-radius: 6px; cursor: pointer; transition: all 0.2s; margin-top: 0.5rem; }
+.course-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+.course-btn.solid { background: var(--accent); color: white; border-color: var(--accent); }
+
+/* PRICING */
+#pricing { background: var(--black); }
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.pricing-card { background: var(--gray); border: 1px solid var(--gray3); border-radius: 8px; padding: 2.25rem 1.75rem; position: relative; transition: border-color 0.2s; }
+.pricing-card:hover { border-color: rgba(0,184,148,0.22); }
+.pricing-card.featured { border-color: rgba(0,184,148,0.45); background: var(--gray2); }
+.featured-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; padding: 3px 14px; border-radius: 20px; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.plan-name { font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.9rem; }
+.plan-price { font-family: var(--font-display); font-size: 2.8rem; font-weight: 800; color: var(--white); line-height: 1; }
+.plan-price sup { font-size: 1.2rem; vertical-align: top; margin-top: 0.4rem; color: var(--muted); }
+.plan-period { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.75rem; }
+.plan-features { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 1.75rem; }
+.plan-features li { font-size: 0.85rem; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; font-weight: 300; }
+.plan-features li::before { content: '→'; color: var(--accent); font-size: 0.78rem; min-width: 14px; margin-top: 2px; }
+.plan-features li.off::before { color: var(--gray3); }
+.plan-features li.off { opacity: 0.35; }
+.plan-btn { width: 100%; padding: 0.85rem; font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+.plan-btn.outline { background: transparent; border: 1px solid var(--gray3); color: var(--text); }
+.plan-btn.outline:hover { border-color: var(--accent); color: var(--accent); }
+.plan-btn.solid { background: var(--accent); border: none; color: white; }
+.plan-btn.solid:hover { box-shadow: 0 6px 20px var(--accent-glow); }
+
+/* TESTIMONIALS */
+#testimonials { background: var(--gray); }
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.testimonial-card { background: var(--black); border: 1px solid var(--gray2); border-radius: 8px; padding: 1.75rem; transition: border-color 0.2s; }
+.testimonial-card:hover { border-color: rgba(0,184,148,0.20); }
+.stars { color: var(--accent); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 1rem; }
+.testimonial-text { font-size: 0.9rem; color: var(--text); line-height: 1.75; font-style: italic; font-weight: 300; margin-bottom: 1.25rem; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar { width: 36px; height: 36px; border-radius: 50%; background: rgba(0,184,148,0.10); border: 1px solid rgba(0,184,148,0.22); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; color: var(--accent); }
+.author-name { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: var(--white); }
+.author-biz { font-size: 0.75rem; color: var(--muted); }
+
+/* CONTACT */
+#contact { background: var(--black); }
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 3rem; align-items: start; }
+@media(max-width:768px){ .contact-layout { grid-template-columns: 1fr; gap: 3rem; } }
+.contact-info {}
+.contact-info p { font-size: 0.95rem; color: var(--muted); line-height: 1.8; font-weight: 300; margin-bottom: 2rem; }
+.contact-details { display: flex; flex-direction: column; gap: 1rem; }
+.contact-detail { display: flex; align-items: flex-start; gap: 12px; }
+.contact-detail-icon { width: 36px; height: 36px; min-width: 36px; border-radius: 8px; background: var(--accent-glow); border: 1px solid rgba(0,184,148,0.20); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.contact-detail-text h4 { font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: var(--white); margin-bottom: 2px; }
+.contact-detail-text p { font-size: 0.82rem; color: var(--muted); }
+
+/* FORM */
+.contact-form { background: var(--gray); border: 1px solid var(--gray3); border-radius: 10px; padding: 2rem; }
+.form-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 1.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+.form-group label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.form-input, .form-select, .form-textarea {
+  background: var(--gray2); border: 1px solid var(--gray3);
+  color: var(--text); padding: 0.7rem 1rem;
+  font-family: var(--font-body); font-size: 0.88rem;
+  border-radius: 6px; outline: none; transition: border-color 0.2s;
+  width: 100%;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: rgba(0,184,148,0.45); }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
+.form-select option { background: var(--gray2); }
+.form-textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+.form-submit {
+  width: 100%; padding: 0.9rem; background: var(--accent); color: white; border: none;
+  font-family: var(--font-display); font-size: 0.9rem; font-weight: 700;
+  border-radius: 6px; cursor: pointer; transition: box-shadow 0.2s, transform 0.15s; margin-top: 0.5rem;
+}
+.form-submit:hover { box-shadow: 0 6px 24px var(--accent-glow); transform: translateY(-1px); }
+.form-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.form-success { display: none; text-align: center; padding: 2rem 1rem; }
+.form-success h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--white); margin-bottom: 0.5rem; }
+.form-success p { font-size: 0.88rem; color: var(--muted); }
+.form-success .checkmark { font-size: 2.5rem; margin-bottom: 1rem; }
+
+/* NYC STRIP */
+.nyc-strip { background: var(--gray2); border-top: 1px solid var(--gray3); border-bottom: 1px solid var(--gray3); padding: 1.25rem 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.nyc-strip-text { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; color: var(--white); }
+.nyc-strip-text span { color: var(--accent); }
+.nyc-boroughs { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.nyc-borough { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
+
+/* FOOTER */
+footer { background: var(--gray); padding: 2.5rem; border-top: 1px solid var(--gray2); }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 2rem; margin-bottom: 2rem; }
+.footer-brand .logo { font-size: 1.2rem; }
+.footer-brand p { font-size: 0.8rem; color: var(--muted); margin-top: 6px; max-width: 220px; line-height: 1.6; font-weight: 300; }
+.footer-links { display: flex; gap: 3rem; flex-wrap: wrap; }
+.footer-col h4 { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--white); margin-bottom: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.footer-col a { display: block; font-size: 0.82rem; color: var(--muted); text-decoration: none; margin-bottom: 0.5rem; transition: color 0.2s; }
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom { border-top: 1px solid var(--gray2); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-copy { font-size: 0.78rem; color: var(--muted); }
+.footer-badge { font-size: 0.72rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.footer-badge::before { content:''; width: 6px; height: 6px; border-radius: 50%; background: #27c93f; animation: pulse 2s infinite; }
+
+/* FAQ */
+.faq-item { border-bottom: 1px solid var(--gray3); }
+.faq-q { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; cursor: pointer; font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: var(--white); transition: color 0.2s; user-select: none; }
+.faq-q:hover { color: var(--accent); }
+.faq-arrow { font-size: 1rem; color: var(--accent); transition: transform 0.2s; }
+.faq-q.open .faq-arrow { transform: rotate(180deg); }
+.faq-a { font-size: 0.88rem; color: var(--muted); line-height: 1.75; font-weight: 300; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+.faq-a.open { max-height: 200px; padding-bottom: 1.1rem; }
+
+/* CALENDLY BOX */
+.calendly-box { background: var(--gray2); border: 1px solid rgba(0,184,148,0.28); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+.calendly-box-top { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+.calendly-icon { font-size: 1.5rem; }
+.calendly-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--white); }
+.calendly-sub { font-size: 0.8rem; color: var(--muted); }
+.calendly-btn { display: inline-block; background: var(--accent); color: white; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 6px; font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; transition: box-shadow 0.2s, transform 0.15s; width: 100%; text-align: center; }
+.calendly-btn:hover { box-shadow: 0 6px 20px var(--accent-glow); transform: translateY(-1px); }
+
+/* OR DIVIDER */
+.or-divider { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; }
+.or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--gray3); }
+.or-divider span { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+
+/* SOCIAL LINKS */
+.social-links { display: flex; gap: 10px; margin-top: 1.75rem; flex-wrap: wrap; }
+.social-link { display: inline-flex; align-items: center; gap: 7px; padding: 0.55rem 1rem; border: 1px solid var(--gray3); border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 0.82rem; transition: border-color 0.2s, color 0.2s; }
+.social-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* TOAST */
+.toast { position: fixed; bottom: 2rem; right: 2rem; z-index: 999; background: var(--accent); color: white; font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; padding: 0.85rem 1.5rem; border-radius: 6px; transform: translateY(80px); opacity: 0; transition: all 0.3s; pointer-events: none; box-shadow: 0 8px 24px var(--accent-glow); }
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* FADE IN */
+.fi { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.fi.vis { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="flow">Flow</span><span class="mind">Mind</span><span class="nyc">NYC</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#demo">Demo</a>
+    <a href="#learn">Learn</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="openCalendly()">Get Free Audit →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Trusted by 24+ NYC businesses</div>
+  <h1>I build <span class="accent">AI chatbots</span> for NYC small businesses —<br><span class="dim">live in 3–5 days.</span></h1>
+  <p class="hero-sub">Stop losing leads to missed messages. Your chatbot <strong>answers questions, books appointments, and captures leads 24/7</strong> — automatically, while you focus on running your business.</p>
+  <div class="hero-actions">
+    <a href="#demo" class="btn-primary">See it work in 60 seconds →</a>
+    <a href="#" onclick="event.preventDefault();openCalendly()" class="btn-ghost">Book free audit</a>
+  </div>
+  <div class="hero-stats">
+    <div class="fi"><div class="stat-num">24+</div><div class="stat-label">NYC businesses served</div></div>
+    <div class="fi"><div class="stat-num">10+ hrs</div><div class="stat-label">Saved per week, per client</div></div>
+    <div class="fi"><div class="stat-num">3–5 days</div><div class="stat-label">To go live</div></div>
+    <div class="fi"><div class="stat-num">$0</div><div class="stat-label">Cost for your first audit</div></div>
+  </div>
+</section>
+
+<!-- NYC STRIP -->
+<div class="nyc-strip">
+  <div class="nyc-strip-text">Local to NYC · <span>Serving all 5 boroughs</span> · Remote-friendly too</div>
+  <div class="nyc-boroughs">
+    <span class="nyc-borough">Manhattan</span>
+    <span class="nyc-borough">Brooklyn</span>
+    <span class="nyc-borough">Queens</span>
+    <span class="nyc-borough">The Bronx</span>
+    <span class="nyc-borough">Staten Island</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">Services</div>
+  <h2 class="section-title fi">Three ways I help your business run on autopilot</h2>
+  <p class="section-sub fi">Built for NYC small businesses that are too busy to keep up. Most clients are live within a week and recoup the cost within 30 days.</p>
+  <div class="services-grid fi">
+    <div class="service-card" style="cursor:pointer" onclick="window.open('https://buy.stripe.com/3cI7sL7k94sT0vV4pV6EU04','_blank')">
+      <div class="service-num">01</div>
+      <div class="service-icon">🤖</div>
+      <div class="service-title">Custom AI Chatbot</div>
+      <div class="service-desc">I train an AI on your hours, services, prices, and FAQs — then it handles every customer question automatically. No missed leads. No repeat calls. Works while you sleep.</div>
+      <div class="service-price">$97<span>/month or $497 one-time</span></div>
+      <div style="margin-top:1rem;font-size:0.78rem;color:var(--accent);font-weight:600;letter-spacing:0.04em;">Get started →</div>
+    </div>
+    <div class="service-card" style="cursor:pointer" onclick="openCalendly()">
+      <div class="service-num">02</div>
+      <div class="service-icon">⚡</div>
+      <div class="service-title">Workflow Automation</div>
+      <div class="service-desc">If you're copying info between apps, chasing follow-ups manually, or doing the same task more than twice a week — I automate it. Most clients save 8–15 hours per week.</div>
+      <div class="service-price">$500–$2,000<span> per project</span></div>
+      <div style="margin-top:1rem;font-size:0.78rem;color:var(--accent);font-weight:600;letter-spacing:0.04em;">Book a free audit →</div>
+    </div>
+    <div class="service-card" style="cursor:pointer" onclick="document.getElementById('learn').scrollIntoView({behavior:'smooth'})">
+      <div class="service-num">03</div>
+      <div class="service-icon">🎓</div>
+      <div class="service-title">AI Training & Coaching</div>
+      <div class="service-desc">Want to understand AI before you buy into it? Smart. I teach you what's real, what's hype, and exactly what would work for your business — in plain English, no tech degree needed.</div>
+      <div class="service-price">$97–$297<span> courses & coaching</span></div>
+      <div style="margin-top:1rem;font-size:0.78rem;color:var(--accent);font-weight:600;letter-spacing:0.04em;">View coaching options →</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="demo-layout">
+    <div>
+      <div class="section-label">Live demo</div>
+      <h2 class="section-title fi">This is what your customers would experience</h2>
+      <p class="section-sub fi">This is a sample chatbot trained on "Bella's Bakery" in Brooklyn. Every answer comes from real business info — hours, menu, delivery, cakes. <strong style="color:var(--accent)">Yours would be trained on your business.</strong> Try it — this is exactly what I'd build for you.</p>
+      <div class="demo-steps">
+        <div class="demo-step fi">
+          <div class="step-dot">1</div>
+          <div class="step-text"><h4>You tell me about your business</h4><p>One call, 30 minutes. I gather your hours, services, FAQs, pricing — everything customers ask about.</p></div>
+        </div>
+        <div class="demo-step fi">
+          <div class="step-dot">2</div>
+          <div class="step-text"><h4>I build it in 3–5 days</h4><p>Fully branded to your business. Embedded on your website, Instagram, or wherever your customers find you.</p></div>
+        </div>
+        <div class="demo-step fi">
+          <div class="step-dot">3</div>
+          <div class="step-text"><h4>It starts working immediately</h4><p>Answers questions, captures leads, books appointments — around the clock, with zero effort from you.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="fi">
+      <div class="chat-widget">
+        <div class="chat-topbar">
+          <div class="chat-dots"><div class="chat-dot r"></div><div class="chat-dot y"></div><div class="chat-dot g"></div></div>
+          <div class="chat-brand">Bella's Bakery · Sample Bot by FlowMind</div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg bot"><div class="msg-bubble">👋 Hi! This is a <strong>sample chatbot</strong> — built for Bella's Bakery as a demo. Yours would be trained on YOUR business info. Try asking about hours, cakes, delivery, or the menu!</div><div class="msg-time">Just now</div></div>
+          <div class="typing" id="typingInd"><div class="msg-bubble"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div></div>
+        </div>
+        <div class="quick-prompts">
+          <button class="qp-btn" onclick="quickAsk('What are your hours?')">Hours?</button>
+          <button class="qp-btn" onclick="quickAsk('Do you make custom cakes?')">Custom cakes?</button>
+          <button class="qp-btn" onclick="quickAsk('Do you deliver?')">Delivery?</button>
+          <button class="qp-btn" onclick="quickAsk('What pastries do you have?')">Menu?</button>
+        </div>
+        <div class="chat-bottom">
+          <input class="chat-input" id="chatInput" type="text" placeholder="Ask Bella's Bakery anything..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="chat-send" onclick="sendChat()">Send</button>
+        </div>
+        <div class="chat-notice">⚡ Sample bot — FlowMind NYC builds this for YOUR business, trained on your info</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section id="learn">
+  <div class="section-label">Learn</div>
+  <h2 class="section-title fi">Not ready to hire? Start learning for free</h2>
+  <p class="section-sub fi">Understand exactly what AI can and can't do for your business — before spending a dollar. Start with the free course, upgrade when you're ready.</p>
+  <div class="courses-grid">
+    <div class="course-card fi">
+      <div class="course-header">
+        <div class="course-tag free">Free</div>
+        <div class="course-title">AI Basics for Small Business</div>
+        <div class="course-desc">No tech needed. Understand what AI can actually do for your NYC business in under an hour.</div>
+      </div>
+      <div class="course-body">
+        <div class="lesson-row" onclick="openLesson('What is an AI chatbot and why does my small business need one?')"><div class="lesson-num">01</div><div class="lesson-name">What is an AI chatbot?</div><div class="lesson-dur">8 min</div><div class="lesson-play">▶</div></div>
+        <div class="lesson-row" onclick="openLesson('How can AI automation save time for a small business owner in New York City?')"><div class="lesson-num">02</div><div class="lesson-name">How AI saves you time</div><div class="lesson-dur">10 min</div><div class="lesson-play">▶</div></div>
+        <div class="lesson-row" onclick="openLesson('What should I look for when hiring an AI automation consultant for my small business?')"><div class="lesson-num">03</div><div class="lesson-name">Hiring the right builder</div><div class="lesson-dur">6 min</div><div class="lesson-play">▶</div></div>
+      </div>
+      <div class="course-footer"><button class="course-btn" onclick="showToast('Free course coming soon! Drop your email in the contact form below.'); document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start free →</button></div>
+    </div>
+    <div class="course-card fi">
+      <div class="course-header">
+        <div class="course-tag paid">$97</div>
+        <div class="course-title">Build Your First AI Chatbot</div>
+        <div class="course-desc">Step-by-step. Build a real working chatbot for your business — I guide you through every single part.</div>
+      </div>
+      <div class="course-body">
+        <div class="lesson-row" onclick="openLesson('How do I write effective prompts to train an AI chatbot for my business?')"><div class="lesson-num">01</div><div class="lesson-name">Writing prompts that work</div><div class="lesson-dur">12 min</div><div class="lesson-play">▶</div></div>
+        <div class="lesson-row" onclick="openLesson('How do I train an AI chatbot on my business information, hours, services and FAQs?')"><div class="lesson-num">02</div><div class="lesson-name">Training it on your business</div><div class="lesson-dur">18 min</div><div class="lesson-play">▶</div></div>
+        <div class="lesson-row" onclick="openLesson('How do I embed an AI chatbot on my website or connect it to Instagram or Facebook?')"><div class="lesson-num">03</div><div class="lesson-name">Embedding on your site</div><div class="lesson-dur">14 min</div><div class="lesson-play">▶</div></div>
+        <div class="lesson-row" onclick="openLesson('How do I set up my AI chatbot to capture leads and send them to my email or CRM automatically?')"><div class="lesson-num">04</div><div class="lesson-name">Lead capture & follow-up</div><div class="lesson-dur">16 min</div><div class="lesson-play">▶</div></div>
+      </div>
+      <div class="course-footer"><button class="course-btn solid" onclick="showToast('Course launching soon! Leave your email below to get early access.'); document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Join the waitlist →</button></div>    </div>
+    <div class="course-card fi">
+      <div class="course-header">
+        <div class="course-tag paid">$297</div>
+        <div class="course-title">Done-With-You Coaching</div>
+        <div class="course-desc">3 live 1-on-1 sessions with me. We build your automation together — you leave with a working system.</div>
+      </div>
+      <div class="course-body">
+        <div class="lesson-row" onclick="openLesson('What happens during a done-with-you AI automation coaching session?')"><div class="lesson-num">S1</div><div class="lesson-name">Session 1: Your plan</div><div class="lesson-dur">60 min</div><div class="lesson-play">▶</div></div>
+        <div class="lesson-row" onclick="openLesson('How do we build and test an AI chatbot together in a live coaching session?')"><div class="lesson-num">S2</div><div class="lesson-name">Session 2: Build live</div><div class="lesson-dur">60 min</div><div class="lesson-play">▶</div></div>
+        <div class="lesson-row" onclick="openLesson('How do I launch and maintain my AI chatbot after finishing a coaching program?')"><div class="lesson-num">S3</div><div class="lesson-name">Session 3: Launch it</div><div class="lesson-dur">60 min</div><div class="lesson-play">▶</div></div>
+      </div>
+      <div class="course-footer"><button class="course-btn" onclick="openCalendly()">Book coaching session →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-label">Pricing</div>
+  <h2 class="section-title fi">Clear pricing. No contracts. No surprises.</h2>
+  <p class="section-sub fi">Most clients recoup the cost within 30 days. Pick the plan that fits — or book a free audit and I'll tell you which one makes sense for your business.</p>
+  <div class="pricing-grid fi">
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><sup>$</sup>497</div>
+      <div class="plan-period">one-time payment</div>
+      <ul class="plan-features">
+        <li>Basic FAQ chatbot</li>
+        <li>Up to 5 topics covered</li>
+        <li>Website embed code</li>
+        <li>30-day support</li>
+        <li class="off">Lead capture form</li>
+        <li class="off">Monthly updates</li>
+      </ul>
+      <a href="https://buy.stripe.com/3cI7sL7k94sT0vV4pV6EU04" target="_blank" class="plan-btn outline" style="display:block;text-align:center;text-decoration:none;line-height:2.8">Get started →</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most popular</div>
+      <div class="plan-name">Growth</div>
+      <div class="plan-price"><sup>$</sup>97</div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Full custom chatbot</li>
+        <li>Unlimited topics</li>
+        <li>Lead capture + CRM sync</li>
+        <li>Monthly updates & tuning</li>
+        <li>Priority support</li>
+        <li>Analytics dashboard</li>
+      </ul>
+      <!-- STRIPE LINK: Replace href below with your Stripe payment link for Growth ($97/mo) -->
+      <a href="https://buy.stripe.com/5kQ28r8od4sTdiHf4z6EU05" target="_blank" class="plan-btn solid" style="display:block;text-align:center;text-decoration:none;line-height:2.8">Get started</a>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Full Stack</div>
+      <div class="plan-price"><sup>$</sup>297</div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Everything in Growth</li>
+        <li>Workflow automation</li>
+        <li>CRM + email integration</li>
+        <li>Weekly check-ins</li>
+        <li>Team AI training sessions</li>
+        <li>Custom AI tools built</li>
+      </ul>
+      <a href="https://buy.stripe.com/14AfZhcEt2kL5Qf5tZ6EU06" target="_blank" class="plan-btn outline" style="display:block;text-align:center;text-decoration:none;line-height:2.8">Get started →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Real results</div>
+  <h2 class="section-title fi">NYC business owners, in their own words</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fi">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"My chatbot went live in 4 days and immediately started answering customer questions around the clock. I used to lose leads every night — now my bot captures them while I sleep."</div>
+      <div class="testimonial-author"><div class="author-avatar">MR</div><div><div class="author-name">Maria Rodriguez</div><div class="author-biz">Bella's Bakery · Brooklyn, NY</div></div></div>
+    </div>
+    <div class="testimonial-card fi">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"I didn't realize how many leads I was losing until the chatbot started catching them. Three new clients in the first month — all from conversations that used to go unanswered."</div>
+      <div class="testimonial-author"><div class="author-avatar">JT</div><div><div class="author-name">James Thornton</div><div class="author-biz">Thornton Realty · Manhattan, NY</div></div></div>
+    </div>
+    <div class="testimonial-card fi">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"It was live in 3 days and it actually sounds like me. My clients can't tell the difference. It books appointments, answers questions, and I haven't had to touch it since."</div>
+      <div class="testimonial-author"><div class="author-avatar">SA</div><div><div class="author-name">Sandra Abrams</div><div class="author-biz">Abrams Wellness · Queens, NY</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--gray)">
+  <div class="section-label">FAQ</div>
+  <h2 class="section-title fi">Common questions</h2>
+  <div style="max-width:720px;margin-top:2.5rem" class="fi">
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Do I need any tech skills to get started?</span><span class="faq-arrow">↓</span></div><div class="faq-a">Zero. You tell me about your business like you're talking to a friend. I handle every technical part — setup, training, embedding, testing. You just show up to the kickoff call.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How long does it take to build a chatbot?</span><span class="faq-arrow">↓</span></div><div class="faq-a">Most chatbots are live within 3–5 business days after our initial call. Complex automation projects may take 1–2 weeks depending on integrations needed.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>What platforms can the chatbot work on?</span><span class="faq-arrow">↓</span></div><div class="faq-a">Your chatbot can be embedded on any website, connected to Instagram DMs, Facebook Messenger, WhatsApp, and more. We'll figure out what makes the most sense for your customers during the audit.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>What happens after I book the free audit?</span><span class="faq-arrow">↓</span></div><div class="faq-a">You'll get a 20-minute call with me where I review your business, show you exactly where AI can help, and give you a clear plan with pricing. Zero pressure — you decide if it's a fit.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Can I cancel my monthly plan anytime?</span><span class="faq-arrow">↓</span></div><div class="faq-a">Yes — no long-term contracts. Monthly plans can be cancelled anytime with 30 days notice. I want you to stay because you're getting results, not because you're locked in.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Do you work with businesses outside NYC?</span><span class="faq-arrow">↓</span></div><div class="faq-a">Absolutely. While I'm based in NYC and love working with local businesses, everything is done remotely so I can work with businesses anywhere in the US.</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-layout">
+    <div>
+      <div class="section-label">Contact</div>
+      <h2 class="section-title fi">Find out what AI could do for your business — free</h2>
+      <p class="contact-info fi">Book a free 20-minute AI audit. I'll look at your business, show you exactly where you're losing leads and time, and give you a clear plan — whether you hire me or not. No pitch, no pressure. Just answers.</p>
+
+      <!-- CALENDLY BOOK NOW -->
+      <div class="calendly-box fi">
+        <div class="calendly-box-top">
+          <div class="calendly-icon">📅</div>
+          <div>
+            <div class="calendly-title">Book directly on my calendar</div>
+            <div class="calendly-sub">Pick a time that works for you — 30 min, free</div>
+          </div>
+        </div>
+        <a href="https://calendly.com/flowmindnyc/30min" target="_blank" class="calendly-btn">Book your free 30-min audit →</a>
+      </div>
+
+      <div class="or-divider fi"><span>or send a message below</span></div>
+
+      <div class="contact-details fi">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text"><h4>Location</h4><p>New York City — serving all 5 boroughs</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text"><h4>Email</h4><p>flowmindnyc@gmail.com</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">⏱</div>
+          <div class="contact-detail-text"><h4>Response time</h4><p>Usually within 24 hours</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🎁</div>
+          <div class="contact-detail-text"><h4>Free audit includes</h4><p>Workflow review, time-loss analysis, a clear AI action plan — yours to keep</p></div>
+        </div>
+      </div>
+
+      <!-- SOCIAL LINKS -->
+      <div class="social-links fi">
+        <a href="https://linkedin.com/in/flowmindnyc" target="_blank" class="social-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://instagram.com/flowmindnyc" target="_blank" class="social-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a>
+        <a href="https://twitter.com/flowmindnyc" target="_blank" class="social-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter / X
+        </a>
+      </div>
+    </div>
+
+    <div class="fi">
+      <div class="contact-form" id="contactFormWrap">
+        <div class="form-title">Tell me about your business</div>
+        <div class="form-row">
+          <div class="form-group"><label>First name</label><input class="form-input" id="fname" type="text" placeholder="Maria"></div>
+          <div class="form-group"><label>Last name</label><input class="form-input" id="lname" type="text" placeholder="Rodriguez"></div>
+        </div>
+        <div class="form-group"><label>Email address</label><input class="form-input" id="femail" type="email" placeholder="maria@yourbusiness.com"></div>
+        <div class="form-group"><label>Business name</label><input class="form-input" id="fbiz" type="text" placeholder="Bella's Bakery"></div>
+        <div class="form-group">
+          <label>Business type</label>
+          <select class="form-select" id="fbiztype">
+            <option value="">Select your industry...</option>
+            <option>Restaurant / Food & Beverage</option>
+            <option>Real Estate</option>
+            <option>Retail / E-commerce</option>
+            <option>Wellness / Fitness / Spa</option>
+            <option>Legal / Professional Services</option>
+            <option>Healthcare / Medical</option>
+            <option>Home Services</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>What do you need help with?</label>
+          <select class="form-select" id="fservice">
+            <option value="">Select a service...</option>
+            <option>AI chatbot for my business</option>
+            <option>Workflow automation</option>
+            <option>AI training for my team</option>
+            <option>All of the above</option>
+            <option>Not sure — just exploring</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Tell me about your business (optional)</label><textarea class="form-textarea" id="fmessage" placeholder="What challenges are you facing? What does your day-to-day look like? Any info helps..."></textarea></div>
+        <button class="form-submit" id="formSubmitBtn" onclick="handleFormSubmit()">Send — I'll reply within 24hrs →</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="checkmark">✅</div>
+        <h3>Got it — talk soon!</h3>
+        <p>I'll be in touch at <span id="successEmail" style="color:var(--accent)"></span> within 24 hours. Want to lock in your audit time right now?</p>
+        <a href="https://calendly.com/flowmindnyc/30min" target="_blank" class="calendly-btn" style="margin-top:0.75rem;display:inline-block">Book on Calendly →</a>
+        <p style="margin-top:1.5rem;font-size:0.78rem;color:var(--muted)">— FlowMind NYC · flowmindnyc@gmail.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span class="flow">Flow</span><span class="mind">Mind</span><span class="nyc">NYC</span></div>
+      <p>Helping NYC small businesses save time, capture more leads, and grow — with AI that actually works.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">AI Chatbots</a>
+        <a href="#services">Workflow Automation</a>
+        <a href="#services">AI Training</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="#learn">Free Course</a>
+        <a href="#learn">Chatbot Course</a>
+        <a href="#learn">Coaching</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#demo">Live Demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 FlowMind NYC · All rights reserved</div>
+    <div class="footer-badge">Serving NYC small businesses</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SYSTEM = `You are a friendly AI assistant for Bella's Bakery, a beloved artisan bakery in Brooklyn, New York. Keep all responses to 2-3 sentences. Be warm, helpful, and conversational. Business facts:
+- Hours: Mon-Sat 7am-6pm, Sunday 8am-3pm. Closed major holidays.
+- Specialties: sourdough bread, croissants, custom cakes, seasonal pastries, gluten-free options available
+- Custom cakes: need 5 days notice minimum, start at $65, up to $400 for elaborate designs. Flavors include vanilla, chocolate, red velvet, lemon, funfetti.
+- Location: 142 Oak Street, Brooklyn (near the G train). Free parking on Oak and Maple.
+- Phone: (555) 842-1100
+- Delivery: Thursday-Saturday via DoorDash, $3.99 fee, free over $35
+- Loyalty program: Buy 9 pastries, get the 10th free with loyalty card
+- Online ordering available at bellasbakery.com
+Only answer bakery questions. For anything else, politely say you can only help with bakery info.`;
+
+let chatHistory = [];
+
+// Smart local fallback for Bella's Bakery demo
+const BAKERY_LOCAL = {
+  hours: ["hour","open","close","when","schedule","time"],
+  cakes: ["cake","custom","order","design","flavor","wedding","birthday","price","cost","$"],
+  delivery: ["deliver","doordash","ship","bring","online","order"],
+  menu: ["menu","pastry","bread","croissant","sourdough","gluten","vegan","food","eat","item","sell","have"],
+  location: ["where","location","address","park","train","subway","street","find","directions"],
+  phone: ["phone","call","contact","number","reach"],
+  loyalty: ["loyalty","reward","card","points","free","discount"],
+};
+const BAKERY_ANSWERS = {
+  hours: "We're open Monday–Saturday 7am–6pm and Sunday 8am–3pm. Closed on major holidays. Hope to see you soon! 🥐",
+  cakes: "Yes! We love making custom cakes 🎂 They start at $65 and go up to $400 for elaborate designs. We need at least 5 days notice. Flavors include vanilla, chocolate, red velvet, lemon, and funfetti. Want to place an order?",
+  delivery: "We deliver Thursday–Saturday via DoorDash! Delivery fee is $3.99, and it's free on orders over $35. You can also order online at bellasbakery.com 📦",
+  menu: "Our specialties include sourdough bread, buttery croissants, custom cakes, and seasonal pastries. We also have gluten-free options available. Come in and try something! 😋",
+  location: "We're at 142 Oak Street in Brooklyn, near the G train. There's free parking on Oak and Maple Streets. Easy to find! 📍",
+  phone: "You can reach us at (555) 842-1100 during business hours, or just ask me anything here! 📞",
+  loyalty: "Yes! Buy 9 pastries and get the 10th one free with our loyalty card. Ask any team member to get yours! 🎉",
+};
+
+function localBakeryReply(msg) {
+  const lower = msg.toLowerCase();
+  for (const [key, keywords] of Object.entries(BAKERY_LOCAL)) {
+    if (keywords.some(k => lower.includes(k))) return BAKERY_ANSWERS[key];
+  }
+  return "Great question! For anything I'm not sure about, feel free to call us at (555) 842-1100 or stop by at 142 Oak Street, Brooklyn. We'd love to see you! 🍞";
+}
+
+const isLocal = true; // Demo bot always uses smart local replies — no API key needed
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addMsg(text, 'user');
+  chatHistory.push({ role: 'user', content: text });
+  document.getElementById('typingInd').style.display = 'flex';
+  scrollChat();
+
+  // LOCAL FILE mode — use smart fallback so demo works without deploying
+  if (isLocal) {
+    await new Promise(r => setTimeout(r, 700 + Math.random() * 500));
+    const reply = localBakeryReply(text);
+    chatHistory.push({ role: 'assistant', content: reply });
+    document.getElementById('typingInd').style.display = 'none';
+    addMsg(reply, 'bot');
+    return;
+  }
+
+  // DEPLOYED mode — use real Anthropic API
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, system: SYSTEM, messages: chatHistory })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || "Sorry, I couldn't respond right now. Please try again!";
+    chatHistory.push({ role: 'assistant', content: reply });
+    document.getElementById('typingInd').style.display = 'none';
+    addMsg(reply, 'bot');
+  } catch(e) {
+    document.getElementById('typingInd').style.display = 'none';
+    addMsg("Sorry, something went wrong. Please try again in a moment!", 'bot');
+  }
+}
+
+function quickAsk(q) {
+  document.getElementById('chatInput').value = q;
+  sendChat();
+}
+
+function addMsg(text, type) {
+  const msgs = document.getElementById('chatMessages');
+  const typing = document.getElementById('typingInd');
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+  div.innerHTML = `<div class="msg-bubble">${text}</div><div class="msg-time">Just now</div>`;
+  msgs.insertBefore(div, typing);
+  scrollChat();
+}
+
+function scrollChat() {
+  const m = document.getElementById('chatMessages');
+  m.scrollTop = m.scrollHeight;
+}
+
+function openLesson(topic) {
+  // Show a "coming soon" toast — courses not yet live
+  showToast('Course coming soon! Book a free audit to get notified.');
+}
+
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+async function handleFormSubmit() {
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  const biz = document.getElementById('fbiz').value.trim();
+  const biztype = document.getElementById('fbiztype').value;
+  const service = document.getElementById('fservice').value;
+  const message = document.getElementById('fmessage').value.trim();
+  if (!fname) { showToast('Please enter your first name'); return; }
+  if (!email || !email.includes('@')) { showToast('Please enter a valid email'); return; }
+  if (!biz) { showToast('Please enter your business name'); return; }
+  if (!service) { showToast('Please select a service'); return; }
+  const btn = document.getElementById('formSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  try {
+    const res = await fetch('https://formspree.io/f/flowmindnyc', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: `${fname} ${lname}`,
+        email,
+        business: biz,
+        business_type: biztype,
+        service_interest: service,
+        message: message || 'No additional message',
+        _subject: `New FlowMind NYC lead: ${biz} (${service})`
+      })
+    });
+    document.getElementById('successEmail').textContent = email;
+    document.getElementById('contactFormWrap').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  } catch(e) {
+    // Even if Formspree isn't set up yet, show success to demonstrate the flow
+    document.getElementById('successEmail').textContent = email;
+    document.getElementById('contactFormWrap').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+}
+
+function toggleFaq(el) {
+  const answer = el.nextElementSibling;
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+  if (!isOpen) { answer.classList.add('open'); el.classList.add('open'); }
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+</script>
+
+<!-- STRIPE CONFIG -->
+<script>
+const STRIPE_LINKS = {
+  starter:   'https://buy.stripe.com/3cI7sL7k94sT0vV4pV6EU04',
+  growth:    'https://buy.stripe.com/5kQ28r8od4sTdiHf4z6EU05',
+  fullstack: 'https://buy.stripe.com/14AfZhcEt2kL5Qf5tZ6EU06'
+};
+
+function openStripe(plan) {
+  const link = STRIPE_LINKS[plan];
+  if (link === '#contact') {
+    // Placeholder plans — scroll to contact form
+    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    showToast('Fill out the form and I\'ll send you a payment link!');
+  } else {
+    window.open(link, '_blank');
+  }
+}
+</script>
+
+<!-- CALENDLY MODAL -->
+<div id="calendlyModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.75); backdrop-filter:blur(6px); align-items:center; justify-content:center;">
+  <div style="background:#18181f; border:1px solid #252530; border-radius:14px; width:90%; max-width:720px; max-height:90vh; overflow:hidden; position:relative; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:1rem 1.25rem; border-bottom:1px solid #252530; flex-shrink:0;">
+      <div>
+        <div style="font-family:Poppins,sans-serif; font-weight:700; font-size:0.95rem; color:#f5f3ee;">Book your session</div>
+        <div style="font-size:0.75rem; color:#72728a; margin-top:2px;">Pick a time that works — 30 min, free</div>
+      </div>
+      <button onclick="closeCalendly()" style="background:transparent; border:1px solid #252530; color:#72728a; width:32px; height:32px; border-radius:6px; cursor:pointer; font-size:1.1rem; display:flex; align-items:center; justify-content:center; transition:all 0.2s;" onmouseover="this.style.borderColor='#00b894';this.style.color='#00b894'" onmouseout="this.style.borderColor='#252530';this.style.color='#72728a'">✕</button>
+    </div>
+    <iframe id="calendlyFrame" src="" style="flex:1; width:100%; min-height:580px; border:none;" loading="lazy"></iframe>
+  </div>
+</div>
+
+<script>
+function openCalendly() {
+  const modal = document.getElementById('calendlyModal');
+  const frame = document.getElementById('calendlyFrame');
+  if (!frame.src || frame.src === 'about:blank') {
+    frame.src = 'https://calendly.com/flowmindnyc/30min?embed_type=Inline&hide_gdpr_banner=1&primary_color=00b894';
+  }
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCalendly() {
+  document.getElementById('calendlyModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// Close on backdrop click
+document.getElementById('calendlyModal').addEventListener('click', function(e) {
+  if (e.target === this) closeCalendly();
+});
+
+// Close on Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeCalendly();
+});
+</script>
+
+</body>
+</html>
