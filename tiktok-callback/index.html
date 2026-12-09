@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TikTok connected · FlowMind NYC</title>
+<style>
+  body { margin:0; background:#09090f; color:#f5f3ee; font:16px/1.6 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
+  main { max-width:620px; margin:0 auto; padding:64px 24px; }
+  h1 { font-size:28px; margin:0 0 8px; letter-spacing:-.5px; }
+  p { color:#9a9ab0; }
+  .ok { color:#00b894; }
+  .err { color:#fd7c5a; }
+  button { background:#00b894; color:#fff; border:0; border-radius:8px; padding:12px 18px; font-weight:700; font-size:15px; cursor:pointer; }
+  code { display:block; word-break:break-all; background:#15151d; border:1px solid #22222e; border-radius:8px; padding:12px; margin:16px 0; color:#f5f3ee; font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Connecting TikTok…</h1>
+  <p id="msg"></p>
+  <code id="url" hidden></code>
+  <button id="copy" hidden>Copy link</button>
+</main>
+<script>
+  // FlowMind's internal TikTok sign-in returns here. Nothing is sent anywhere from this page;
+  // the owner copies this address back into the Terminal script that started the sign-in.
+  const q = new URLSearchParams(location.search);
+  const title = document.getElementById('title'), msg = document.getElementById('msg');
+  if (q.get('code')) {
+    title.innerHTML = '<span class="ok">✓</span> TikTok signed in';
+    msg.textContent = 'Copy this page’s address and paste it into the Terminal window that asked for it.';
+    const box = document.getElementById('url'), btn = document.getElementById('copy');
+    box.textContent = location.href; box.hidden = false; btn.hidden = false;
+    btn.onclick = () => navigator.clipboard.writeText(location.href).then(() => btn.textContent = 'Copied ✓');
+  } else if (q.get('error')) {
+    title.innerHTML = '<span class="err">Sign-in didn’t finish</span>';
+    msg.textContent = (q.get('error_description') || q.get('error')) + '. Run the sign-in again.';
+  } else {
+    title.textContent = 'FlowMind NYC';
+    msg.innerHTML = 'Nothing to do here. <a href="/" style="color:#00b894">Go to flowmindnyc.com</a>';
+  }
+</script>
+</body>
+</html>
