@@ -855,16 +855,26 @@ function openStripe(plan) {
       </div>
       <button onclick="closeCalendly()" style="background:transparent; border:1px solid #252530; color:#72728a; width:32px; height:32px; border-radius:6px; cursor:pointer; font-size:1.1rem; display:flex; align-items:center; justify-content:center; transition:all 0.2s;" onmouseover="this.style.borderColor='#00b894';this.style.color='#00b894'" onmouseout="this.style.borderColor='#252530';this.style.color='#72728a'">✕</button>
     </div>
-    <iframe id="calendlyFrame" src="" style="flex:1; width:100%; min-height:580px; border:none;" loading="lazy"></iframe>
+    <iframe id="calendlyFrame" title="Book a call on Calendly" style="flex:1; width:100%; min-height:580px; border:none; background:#fff;"></iframe>
+    <a href="https://calendly.com/flowmindnyc/30min" target="_blank" rel="noopener" style="display:block; text-align:center; padding:0.7rem; font-size:0.8rem; color:#00b894; border-top:1px solid #252530; text-decoration:none;">Calendar not loading? Open it in Calendly →</a>
   </div>
 </div>
 
 <script>
+const CALENDLY_URL = 'https://calendly.com/flowmindnyc/30min';
 function openCalendly() {
+  // Phones: Calendly's own page is easier to use than a popup, so go straight there.
+  if (window.matchMedia('(max-width: 700px)').matches) {
+    window.open(CALENDLY_URL, '_blank', 'noopener');
+    return;
+  }
   const modal = document.getElementById('calendlyModal');
   const frame = document.getElementById('calendlyFrame');
-  if (!frame.src || frame.src === 'about:blank') {
-    frame.src = 'https://calendly.com/flowmindnyc/30min?embed_type=Inline&hide_gdpr_banner=1&primary_color=00b894';
+  // Note: an empty iframe src reads back as this page's URL, so track loading with a flag.
+  if (!frame.dataset.loaded) {
+    frame.src = CALENDLY_URL + '?embed_domain=' + encodeURIComponent(location.hostname)
+      + '&embed_type=Inline&hide_gdpr_banner=1&primary_color=00b894';
+    frame.dataset.loaded = '1';
   }
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
