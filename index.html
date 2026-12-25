@@ -491,7 +491,7 @@ footer { background: var(--gray); padding: 2.5rem; border-top: 1px solid var(--g
         <li>Website chat widget</li>
         <li>30 days of tuning</li>
       </ul>
-      <a href="https://buy.stripe.com/3cI7sL7k94sT0vV4pV6EU04" target="_blank" class="plan-btn outline" style="display:block;text-align:center;text-decoration:none;line-height:2.8">Get started →</a>
+      <a href="#contact" onclick="joinWaitlist(event)" class="plan-btn outline" style="display:block;text-align:center;text-decoration:none;line-height:2.8">Join the waitlist →</a>
     </div>
     <div class="pricing-card featured">
       <div class="featured-badge">Most popular</div>
@@ -505,7 +505,7 @@ footer { background: var(--gray); padding: 2.5rem; border-top: 1px solid var(--g
         <li>Monthly updates &amp; tuning</li>
         <li>Priority support</li>
       </ul>
-      <a href="https://buy.stripe.com/5kQ28r8od4sTdiHf4z6EU05" target="_blank" class="plan-btn solid" style="display:block;text-align:center;text-decoration:none;line-height:2.8">Get started</a>
+      <a href="#contact" onclick="joinWaitlist(event)" class="plan-btn solid" style="display:block;text-align:center;text-decoration:none;line-height:2.8">Join the waitlist →</a>
     </div>
     <div class="pricing-card">
       <div class="plan-name">Front Desk Pro</div>
@@ -518,7 +518,7 @@ footer { background: var(--gray); padding: 2.5rem; border-top: 1px solid var(--g
         <li>Follow-up texts for unbooked leads</li>
         <li>Weekly check-ins</li>
       </ul>
-      <a href="https://buy.stripe.com/14AfZhcEt2kL5Qf5tZ6EU06" target="_blank" class="plan-btn outline" style="display:block;text-align:center;text-decoration:none;line-height:2.8">Get started →</a>
+      <a href="#contact" onclick="joinWaitlist(event)" class="plan-btn outline" style="display:block;text-align:center;text-decoration:none;line-height:2.8">Join the waitlist →</a>
     </div>
   </div>
 </section>
@@ -619,6 +619,7 @@ footer { background: var(--gray); padding: 2.5rem; border-top: 1px solid var(--g
           <label>What do you need help with?</label>
           <select class="form-select" id="fservice">
             <option value="">Select one...</option>
+            <option>Front Desk waitlist</option>
             <option>Free pilot of the Front Desk</option>
             <option>Missed-call text-back</option>
             <option>AI phone receptionist</option>
@@ -825,23 +826,13 @@ const obs = new IntersectionObserver(entries => {
 document.querySelectorAll('.fi').forEach(el => obs.observe(el));
 </script>
 
-<!-- STRIPE CONFIG -->
+<!-- WAITLIST: replaces online checkout (Dec 24, 2026). No payment is taken on this site. -->
 <script>
-const STRIPE_LINKS = {
-  starter:   'https://buy.stripe.com/3cI7sL7k94sT0vV4pV6EU04',
-  growth:    'https://buy.stripe.com/5kQ28r8od4sTdiHf4z6EU05',
-  fullstack: 'https://buy.stripe.com/14AfZhcEt2kL5Qf5tZ6EU06'
-};
-
-function openStripe(plan) {
-  const link = STRIPE_LINKS[plan];
-  if (link === '#contact') {
-    // Placeholder plans — scroll to contact form
-    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
-    showToast('Fill out the form and I\'ll send you a payment link!');
-  } else {
-    window.open(link, '_blank');
-  }
+function joinWaitlist(e) {
+  e.preventDefault();
+  document.getElementById('fservice').value = 'Front Desk waitlist';
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  showToast('Fill in the form to join the waitlist. No payment needed.');
 }
 </script>
 
